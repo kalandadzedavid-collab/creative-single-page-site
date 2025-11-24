@@ -1,0 +1,40 @@
+@mixin button_red {
+  padding: $button_padding;
+  background-color: $red;
+  color: $white;
+  font-weight: $font_weight_large;
+  font-size: $font_size_para;
+  border: none;
+
+  &:hover {
+    background-color: $redhover;
+  }
+}
+
+@mixin button_black {
+  padding: $button_padding;
+  background-color: $black;
+  color: $white;
+  font-weight: $font_weight_large;
+  font-size: $font_size_para;
+  border: none;
+
+  &:hover {
+    background-color: $blackhover;
+  }
+}
+
+@mixin button_red_small {
+  font-size: $font_size_para;
+  font-weight: $font_weight_large;
+  color: $red;
+  padding-bottom: $button_small_padding_bottom;
+  border: 0;
+  border-bottom: 2px solid $red;
+  background-color: transparent;
+
+  &:hover {
+    color: $redhover;
+    border-bottom: 2px solid $redhover;
+  }
+}

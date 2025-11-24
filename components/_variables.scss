@@ -1,0 +1,65 @@
+//color
+
+$red: #F94F4F;
+$black: #191921;
+$white: #FFFFFF;
+$textblack: #000000;
+
+$redhover: #FF9393;
+$blackhover: #434356;
+
+//font
+
+$font_size_large: 80px;
+$font_size_medium: 56px;
+$font_size_small: 20px;
+$font_size_para: 18px;
+
+
+//font_weight
+
+$font_weight_large: 800;
+$font_weight_small: 400;
+
+//font_line
+
+$font_line_large: 88px;
+$font_line_medium: 64px;
+$font_line_small: 32px;
+$font_line_para: 32px;
+
+//button_padding
+
+$button_padding: 25px 34.5px;
+
+$button_small_padding_bottom: 8px;
+
+//font_preset
+
+@mixin h1 {
+    font-size: $font_size_large;
+    font-weight: $font_weight_large;
+    line-height: $font_line_large;
+    color: $textblack;
+}
+
+@mixin h2 {
+    font-size: $font_size_medium;
+    font-weight: $font_weight_large;
+    line-height: $font_line_medium;
+    color: $textblack;
+}
+
+@mixin h3 {
+    font-size: $font_size_small;
+    font-weight: $font_weight_large;
+    line-height: $font_line_small;
+    color: $textblack;
+}
+
+@mixin para {
+    font-size: $font_size_para;
+    font-weight: $font_weight_small;
+    line-height: $font_line_para;
+    color: $textblack;
+}

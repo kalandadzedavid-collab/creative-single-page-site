@@ -1,0 +1,31 @@
+@import "./components/reset";
+@import "./components/variables";
+@import "./components/buttons";
+
+.red {
+  @include button_red;
+}
+
+.black {
+  @include button_black;
+}
+
+.small_button {
+  @include button_red_small;
+}
+
+h1 {
+  @include h1;
+}
+
+h2 {
+  @include h2;
+}
+
+h3 {
+  @include h3;
+}
+
+p {
+  @include para;
+}
