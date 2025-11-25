@@ -2,30 +2,341 @@
 @import "./components/variables";
 @import "./components/buttons";
 
-.red {
+.red-button {
   @include button_red;
 }
 
-.black {
+.black-button {
   @include button_black;
+  font-size: $font_size_para * 0.9;
 }
 
-.small_button {
+.red-small {
   @include button_red_small;
 }
 
-h1 {
-  @include h1;
+.button_circle {
+  @include button_circle;
 }
 
-h2 {
-  @include h2;
+.h1 {
+  @include h1(40px, 40px);
+
+  @include responsive-desktop {
+    @include h1;
+  }
 }
 
-h3 {
-  @include h3;
+.h2 {
+  @include h2(32px, 40px);
+
+  @include responsive-desktop {
+    @include h2;
+  }
 }
 
-p {
-  @include para;
+.para {
+  @include para(15px, 25px);
+}
+
+.desk-pics {
+  display: none;
+}
+
+@include responsive-desktop {
+  .phone-pics {
+    display: none;
+  }
+
+  .desk-pics {
+    display: block;
+  }
+}
+
+header {
+  padding: 40px 24px;
+  background-color: $white;
+  @include flexbox(space-between, center);
+
+  .desktop-nav {
+    display: none;
+  }
+
+  @include responsive-desktop {
+    padding: 0 0 0 165px;
+
+    .mobile-nav {
+      display: none;
+    }
+
+    .desktop-nav {
+      max-width: 705px;
+      height: 178px;
+      background-color: $red;
+      padding: 57px 165px 57px 69px;
+      @include flexbox(space-between, center, row);
+
+      ul {
+        @include flexbox(unset, center);
+        gap: 32px;
+
+        li {
+          list-style: none;
+          color: $white;
+          font-size: $font_size_para * 0.9;
+        }
+      }
+    }
+  }
+
+  .mobile-nav {
+    .dropdown-mobile {
+      width: 252px;
+      height: 292px;
+      background-color: $black;
+      @include flexbox(center, center, column);
+      gap: 24px;
+      position: absolute;
+      top: 110px;
+      right: 26px;
+      display: none;
+
+      li {
+        font-size: $font_size_para;
+        font-weight: $font_weight_small;
+        line-height: $font_line_para;
+        color: $white;
+        list-style: none;
+      }
+    }
+    .burger-mob:hover + .dropdown-mobile {
+      display: flex;
+    }
+
+    .dropdown-mobile:hover {
+      display: flex;
+    }
+  }
+}
+
+main {
+  .main-section {
+    img {
+      width: 100%;
+    }
+    .main-sec-div {
+      padding: 25px 24px 70px 24px;
+
+      p {
+        margin: 15px 0 40px 0;
+      }
+    }
+  }
+
+  .top-section {
+    img {
+      width: 100%;
+    }
+    .top-section-text {
+      background-color: $black;
+      padding: 72px 24px;
+      position: relative;
+
+      img {
+        width: 63px;
+        position: absolute;
+        left: 24px;
+        top: -18px;
+        z-index: 2;
+      }
+
+      h2 {
+        color: $white;
+      }
+
+      p {
+        color: $white;
+        margin: 24px 0 40px 0;
+      }
+    }
+    span {
+      color: $red;
+    }
+  }
+
+  .mid-section {
+    padding: 96px 24px;
+    background-color: $red;
+
+    h2 {
+      margin-bottom: 93px;
+      color: $white;
+    }
+
+    .cards {
+      @include flexbox(unset, unset, column);
+      gap: 84px;
+      .card {
+        position: relative;
+        span {
+          position: absolute;
+          top: -20px;
+          left: -16px;
+          font-size: 80px;
+          color: $white;
+          opacity: 0.25;
+        }
+
+        h3 {
+          color: $white;
+          margin-bottom: 15px;
+        }
+
+        p {
+          color: $white;
+        }
+      }
+    }
+  }
+
+  .bot-section {
+    .bot-section-text {
+      padding: 64px 24px;
+      background-color: $black;
+      @include flexbox(unset, unset, column);
+      gap: 24px;
+
+      h2 {
+        color: $white;
+      }
+
+      div {
+        display: flex;
+        gap: 16px;
+      }
+    }
+  }
+
+  @include responsive-desktop {
+    .main-section {
+      min-height: 800px;
+      display: relative;
+      @include flexbox(start, center, row-reverse);
+      background: linear-gradient(
+          to left,
+          rgba(255, 255, 255, 0),
+          rgb(255, 255, 255)
+        ),
+        url(./pictures/Bitmap-desk.svg);
+      background-repeat: no-repeat;
+      background-position: right;
+
+      .desk-pics {
+        position: absolute;
+        max-width: 1200px;
+        height: 800px;
+        z-index: -1;
+        right: 0;
+      }
+
+      .main-sec-div {
+        padding: 0 0 0 165px;
+        max-width: 730px;
+      }
+    }
+
+    .top-section {
+      position: relative;
+      @include flexbox(end, start);
+      img {
+        width: unset;
+        position: absolute;
+        z-index: -1;
+        left: 0;
+        top: 0;
+      }
+
+      .top-section-text {
+        max-width: 705px;
+        height: 784px;
+        padding: 200px 106px 200px 154px;
+
+        img {
+          width: 135px;
+          top: 234px;
+          left: -67px;
+        }
+
+        p {
+          margin: 43px 0 48px 0;
+        }
+      }
+    }
+
+    .mid-section {
+      justify-self: end;
+      max-width: 895px;
+      height: 908px;
+      padding: 244px 106px 200px 344px;
+      position: relative;
+
+      h2 {
+        position: absolute;
+        max-width: 540px;
+        left: -380px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: $textblack;
+      }
+
+      .cards {
+        gap: 100px;
+        .card {
+          span {
+            top: -44px;
+            left: -59px;
+          }
+        }
+      }
+    }
+
+    .bot-section {
+      position: relative;
+      height: 728px;
+
+      img {
+        position: absolute;
+        right: 0;
+        width: 895px;
+
+        z-index: -1;
+      }
+
+      .bot-section-text {
+        max-width: 735px;
+        padding: 152px 125px 152px 165px;
+        position: relative;
+
+        img {
+          width: 134px;
+          position: absolute;
+          z-index: 2;
+          right: -67px;
+        }
+      }
+    }
+  }
+}
+
+footer {
+  padding: 100px 24px;
+  background-color: $white;
+
+  @include flexbox(unset, start, column);
+  gap: 47px;
+
+  @include responsive-desktop {
+    padding: 120px 165px;
+    @include flexbox(space-between, center, row);
+  }
 }

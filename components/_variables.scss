@@ -1,11 +1,11 @@
 //color
 
-$red: #F94F4F;
+$red: #f94f4f;
 $black: #191921;
-$white: #FFFFFF;
+$white: #ffffff;
 $textblack: #000000;
 
-$redhover: #FF9393;
+$redhover: #ff9393;
 $blackhover: #434356;
 
 //font
@@ -14,7 +14,6 @@ $font_size_large: 80px;
 $font_size_medium: 56px;
 $font_size_small: 20px;
 $font_size_para: 18px;
-
 
 //font_weight
 
@@ -36,30 +35,43 @@ $button_small_padding_bottom: 8px;
 
 //font_preset
 
-@mixin h1 {
-    font-size: $font_size_large;
-    font-weight: $font_weight_large;
-    line-height: $font_line_large;
-    color: $textblack;
+@mixin h1($font-size: $font_size_large, $line-height: $font_line_large) {
+  font-size: $font-size;
+  font-weight: $font_weight_large;
+  line-height: $line-height;
+  color: $textblack;
 }
 
-@mixin h2 {
-    font-size: $font_size_medium;
-    font-weight: $font_weight_large;
-    line-height: $font_line_medium;
-    color: $textblack;
+@mixin h2($font-size: $font_size_medium, $line-height: $font_line_medium) {
+  font-size: $font-size;
+  font-weight: $font_weight_large;
+  line-height: $line-height;
+  color: $textblack;
 }
 
 @mixin h3 {
-    font-size: $font_size_small;
-    font-weight: $font_weight_large;
-    line-height: $font_line_small;
-    color: $textblack;
+  font-size: $font_size_small;
+  font-weight: $font_weight_large;
+  line-height: $font_line_small;
+  color: $textblack;
 }
 
-@mixin para {
-    font-size: $font_size_para;
-    font-weight: $font_weight_small;
-    line-height: $font_line_para;
-    color: $textblack;
+@mixin para($font-size: $font_size_para, $line-height: $font_line_para) {
+  font-size: $font-size;
+  font-weight: $font_weight_small;
+  line-height: $line-height;
+  color: $textblack;
+}
+
+@mixin flexbox($justify: "center", $align: "center", $direction: "row") {
+  display: flex;
+  justify-content: $justify;
+  align-items: $align;
+  flex-direction: $direction;
+}
+
+@mixin responsive-desktop {
+  @media (min-width: 992px) {
+    @content;
+  }
 }
